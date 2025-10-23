@@ -1,0 +1,53 @@
+import java.util.regex.Pattern;
+
+import java.util.regex.Matcher;
+ 
+public class DlpValidator {
+
+    // Expressão regular para detectar números de cartão de crédito (13 a 16 dígitos)
+
+    private static final String CREDIT_CARD_PATTERN = "\\b(?:\\d[ -]?){13,16}\\b";
+ 
+    public static boolean validateMessage(String message) {
+
+        Pattern pattern = Pattern.compile(CREDIT_CARD_PATTERN);
+
+        Matcher matcher = pattern.matcher(message);
+ 
+        // Retorna false se encontrar um dado sensível (ex: número de cartão)
+
+        return !matcher.find();
+
+    }
+ 
+    public static void main(String[] args) {
+
+        String[] testMessages = {
+
+            "Vamos marcar um encontro!",
+
+            "Meu cartão é 1234-5678-9101-1121, pode cobrar aí.",
+
+            "Jogo incrível, muito divertido!"
+
+        };
+ 
+        for (String message : testMessages) {
+
+            if (validateMessage(message)) {
+
+                System.out.println("Mensagem permitida: " + message);
+
+            } else {
+
+                System.out.println("Mensagem bloqueada por DLP!");
+
+            }
+
+        }
+
+    }
+
+}
+
+ 
