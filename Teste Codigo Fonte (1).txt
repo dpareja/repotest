@@ -1,7 +1,6 @@
 import java.util.regex.Pattern;
 
 import java.util.regex.Matcher;
- 
 public class DlpValidator {
 
     // Expressão regular para detectar números de cartão de crédito (13 a 16 dígitos)
